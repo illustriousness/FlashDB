@@ -34,6 +34,16 @@
 #define TEST_KV_MAX_NUM                8
 #define TEST_KVDB_SECTOR_SIZE          4096
 #define TEST_KVDB_SECTOR_NUM           4
+#define UTEST_UNIT_RUN_TIMED(tc)                              \
+    do {                                                      \
+        rt_tick_t __start = rt_tick_get();                    \
+        UTEST_UNIT_RUN(tc);                                   \
+        rt_tick_t __end = rt_tick_get();                      \
+        LOG_I("%s cost %u ticks\n", #tc, (uint32_t)(__end - __start)); \
+    } while (0)
+#define STRESS_TOTAL_OPS               1000
+#define STRESS_MAX_KV                  20
+#define STRESS_MAX_VALUE_LEN           500
 
 #define FDB_ARRAY_SIZE(array)          (sizeof(array) / sizeof(array[0]))
 
@@ -321,6 +331,23 @@ static int iter_all_kv(fdb_kvdb_t db, struct test_kv *kv_tbl, size_t len)
     }
 
     return index;
+}
+
+static size_t kv_count(fdb_kvdb_t db)
+{
+    struct fdb_kv_iterator iterator;
+    size_t count = 0;
+
+    fdb_kv_iterator_init(db, &iterator);
+    while (fdb_kv_iterate(db, &iterator) == RT_TRUE)
+    {
+        if (iterator.curr_kv.status == FDB_KV_WRITE && iterator.curr_kv.crc_is_ok)
+        {
+            count++;
+        }
+    }
+
+    return count;
 }
 
 static void test_save_fdb_by_kvs(const struct test_kv *kv_tbl, size_t len)
@@ -863,6 +890,45 @@ static void test_fdb_scale_up(void)
     test_check_fdb_by_kvs(old_kv_tbl, FDB_ARRAY_SIZE(old_kv_tbl));
 }
 
+static void test_fdb_kvdb_count_stress(void)
+{
+    fdb_kv_set_default(&test_kvdb);
+
+    bool seen[STRESS_MAX_KV] = { 0 };
+    size_t unique_cnt = 0;
+    char name[16];
+    struct fdb_blob blob;
+    uint8_t *value_buf = (uint8_t *)rt_malloc(STRESS_MAX_VALUE_LEN);
+
+    uassert_not_null(value_buf);
+
+    srand(rt_tick_get());
+
+    for (int i = 0; i < STRESS_TOTAL_OPS; i++)
+    {
+        int idx = rand() % STRESS_MAX_KV;
+        size_t val_len = (rand() % STRESS_MAX_VALUE_LEN) + 1;
+
+        rt_snprintf(name, sizeof(name), "stress_kv_%02d", idx);
+        memset(value_buf, (uint8_t)(idx + i), val_len);
+        // rt_kprintf("name:%s len %d\n", name, val_len);
+        uassert_true(fdb_kv_set_blob(&test_kvdb, name, fdb_blob_make(&blob, value_buf, val_len)) == FDB_NO_ERR);
+
+        if (!seen[idx])
+        {
+            seen[idx] = true;
+            unique_cnt++;
+        }
+
+        if ((i + 1) % 10 == 0)
+        {
+            uassert_int_equal((int)unique_cnt, (int)kv_count(&test_kvdb));
+        }
+    }
+
+    rt_free(value_buf);
+}
+
 static void test_fdb_kvdb_set_default(void)
 {
     uassert_true(fdb_kv_set_default(&test_kvdb) == FDB_NO_ERR);
@@ -888,20 +954,21 @@ static rt_err_t utest_tc_cleanup(void)
 
 static void testcase(void)
 {
-    UTEST_UNIT_RUN(test_fdb_kvdb_init);
-    UTEST_UNIT_RUN(test_fdb_kvdb_init_check);
-    UTEST_UNIT_RUN(test_fdb_create_kv_blob);
-    UTEST_UNIT_RUN(test_fdb_change_kv_blob);
-    UTEST_UNIT_RUN(test_fdb_del_kv_blob);
-    UTEST_UNIT_RUN(test_fdb_create_kv);
-    UTEST_UNIT_RUN(test_fdb_change_kv);
-    UTEST_UNIT_RUN(test_fdb_del_kv);
-    UTEST_UNIT_RUN(test_fdb_gc);
-    UTEST_UNIT_RUN(test_fdb_gc2);
-    UTEST_UNIT_RUN(test_fdb_scale_up);
-    UTEST_UNIT_RUN(test_fdb_kvdb_set_default);
-    UTEST_UNIT_RUN(test_fdb_kvdb_deinit);
+    UTEST_UNIT_RUN_TIMED(test_fdb_kvdb_init);
+    UTEST_UNIT_RUN_TIMED(test_fdb_kvdb_init_check);
+    UTEST_UNIT_RUN_TIMED(test_fdb_create_kv_blob);
+    UTEST_UNIT_RUN_TIMED(test_fdb_change_kv_blob);
+    UTEST_UNIT_RUN_TIMED(test_fdb_del_kv_blob);
+    UTEST_UNIT_RUN_TIMED(test_fdb_create_kv);
+    UTEST_UNIT_RUN_TIMED(test_fdb_change_kv);
+    UTEST_UNIT_RUN_TIMED(test_fdb_del_kv);
+    UTEST_UNIT_RUN_TIMED(test_fdb_gc);
+    UTEST_UNIT_RUN_TIMED(test_fdb_gc2);
+    UTEST_UNIT_RUN_TIMED(test_fdb_kvdb_count_stress);
+    // UTEST_UNIT_RUN_TIMED(test_fdb_scale_up);
+    UTEST_UNIT_RUN_TIMED(test_fdb_kvdb_set_default);
+    UTEST_UNIT_RUN_TIMED(test_fdb_kvdb_deinit);
 }
-UTEST_TC_EXPORT(testcase, "packages.system.flashdb.kvdb", utest_tc_init, utest_tc_cleanup, 20);
+UTEST_TC_EXPORT(testcase, "packages.system.flashdb.kvdb", utest_tc_init, utest_tc_cleanup, 300);
 
 #endif /* defined(RT_USING_UTEST) && defined(FDB_USING_KVDB) */

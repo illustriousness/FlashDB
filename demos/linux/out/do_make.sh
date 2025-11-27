@@ -1,0 +1,1 @@
+cd /home/lyc/code/git/FlashDB/demos/linux && bear -- make -j32

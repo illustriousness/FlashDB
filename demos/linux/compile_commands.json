@@ -1,0 +1,172 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../src/fdb_tsdb.o",
+      "../../src/fdb_tsdb.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/src/fdb_tsdb.c",
+    "output": "/home/lyc/code/git/FlashDB/src/fdb_tsdb.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../src/fdb_file.o",
+      "../../src/fdb_file.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/src/fdb_file.c",
+    "output": "/home/lyc/code/git/FlashDB/src/fdb_file.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../samples/kvdb_basic_sample.o",
+      "../../samples/kvdb_basic_sample.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/samples/kvdb_basic_sample.c",
+    "output": "/home/lyc/code/git/FlashDB/samples/kvdb_basic_sample.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../samples/kvdb_type_blob_sample.o",
+      "../../samples/kvdb_type_blob_sample.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/samples/kvdb_type_blob_sample.c",
+    "output": "/home/lyc/code/git/FlashDB/samples/kvdb_type_blob_sample.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../src/fdb.o",
+      "../../src/fdb.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/src/fdb.c",
+    "output": "/home/lyc/code/git/FlashDB/src/fdb.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../samples/kvdb_type_string_sample.o",
+      "../../samples/kvdb_type_string_sample.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/samples/kvdb_type_string_sample.c",
+    "output": "/home/lyc/code/git/FlashDB/samples/kvdb_type_string_sample.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../samples/tsdb_sample.o",
+      "../../samples/tsdb_sample.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/samples/tsdb_sample.c",
+    "output": "/home/lyc/code/git/FlashDB/samples/tsdb_sample.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../src/fdb_utils.o",
+      "../../src/fdb_utils.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/src/fdb_utils.c",
+    "output": "/home/lyc/code/git/FlashDB/src/fdb_utils.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "applications/main.o",
+      "applications/main.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/demos/linux/applications/main.c",
+    "output": "/home/lyc/code/git/FlashDB/demos/linux/applications/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-O0",
+      "-g3",
+      "-Wall",
+      "-c",
+      "-I./applications",
+      "-I../../inc",
+      "-o",
+      "../../src/fdb_kvdb.o",
+      "../../src/fdb_kvdb.c"
+    ],
+    "directory": "/home/lyc/code/git/FlashDB/demos/linux",
+    "file": "/home/lyc/code/git/FlashDB/src/fdb_kvdb.c",
+    "output": "/home/lyc/code/git/FlashDB/src/fdb_kvdb.o"
+  }
+]

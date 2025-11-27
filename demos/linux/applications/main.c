@@ -139,3 +139,24 @@ int main(void)
 
     return 0;
 }
+
+#include <stdio.h>
+#include <stdarg.h>
+int rt_kprintf(const char *fmt, ...)
+{
+    va_list args;
+    int result;
+
+    // 1. 初始化 va_list，使其指向可变参数列表的开始
+    va_start(args, fmt);
+
+    // 2. 调用 vprintf，将格式化字符串和参数列表传递给它
+    //    vprintf 会完成所有格式化工作并输出到标准输出
+    result = vprintf(fmt, args);
+
+    // 3. 清理 va_list，这是一个好习惯
+    va_end(args);
+
+    // 4. 返回 vprintf 的结果，与 printf 行为保持一致
+    return result;
+}
